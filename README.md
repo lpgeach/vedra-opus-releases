@@ -15,7 +15,7 @@ _The editor in its light and dark themes, with the demo course, The UK Space Ind
 
 ## ⬇️ Download
 
-**Latest: [Vedra Opus 0.1.0 alpha 9](https://github.com/lpgeach/vedra-opus-releases/releases/tag/v0.1.0-alpha.9)** for Windows, macOS and Linux.
+**Latest: [Vedra Opus alpha-9-public](https://github.com/lpgeach/vedra-opus-releases/releases/tag/v0.1.0-alpha.9)** for Windows, macOS and Linux.
 
 📖 **New here?** [The Vedra Opus help](help/README.md) covers every feature, with pictures from the app.
 
@@ -71,7 +71,7 @@ In PowerShell: `Get-FileHash .\Vedra-Opus-0.1.0-alpha.9-x64.exe`. In the macOS T
 
 ## 📦 Third-party source
 
-Vedra Opus ships ffmpeg (LGPL 2.1 or later), LibreOffice (MPL 2.0) and, for the natural voices' pronunciation, eSpeak NG (GPL 3.0 or later). The complete source of each, exactly as built for each version, is published here alongside it: for alpha 9, **[Third-party source for Vedra Opus 0.1.0 alpha 9](https://github.com/lpgeach/vedra-opus-releases/releases/tag/sources-0.1.0-alpha.9)**. You do not need it to install or use the app.
+Vedra Opus ships ffmpeg (LGPL 2.1 or later), LibreOffice (MPL 2.0) and, for the natural voices' pronunciation, eSpeak NG (GPL 3.0 or later). The complete source of each, exactly as built for each version, is published here alongside it: for alpha 9, **[Third-party source for Vedra Opus alpha-9-public](https://github.com/lpgeach/vedra-opus-releases/releases/tag/sources-0.1.0-alpha.9)**. You do not need it to install or use the app.
 
 **Help → Third-Party Notices…** in the app lists every licence, including the demo course's music and pictures.
 
