@@ -24,7 +24,9 @@ jobs:
           PRERELEASE: ${{ github.event.release.prerelease }}
           PUBLISHED: ${{ github.event.release.published_at }}
         run: |
-          if [ -z "$WEBHOOK" ]; then echo "No DISCORD_RELEASES_WEBHOOK secret: nothing posted."; exit 0; fi
+          # A missing secret fails the run, so an unannounced release shows red (alpha 9.1's passed
+          # without posting).
+          if [ -z "$WEBHOOK" ]; then echo "::error::No DISCORD_RELEASES_WEBHOOK secret: nothing posted."; exit 1; fi
           title=${NAME:-Vedra Opus $TAG}
           if [ "$PRERELEASE" = true ]; then kind="A new test version"; else kind="A new version"; fi
           # Built with jq, so nothing in the release's name can break the message; no one is pinged.
