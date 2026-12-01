@@ -1,0 +1,45 @@
+name: Announce release
+
+# When a release of the app is published here, post its name and a link to it on the Vedra Opus
+# Discord (Luke, 2026-12-01). The webhook address is the DISCORD_RELEASES_WEBHOOK secret. Only the
+# app's releases (tags v…), not the third-party source (sources-…).
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  announce:
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+          NAME: ${{ github.event.release.name }}
+          TAG: ${{ github.event.release.tag_name }}
+          URL: ${{ github.event.release.html_url }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          PUBLISHED: ${{ github.event.release.published_at }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "No DISCORD_RELEASES_WEBHOOK secret: nothing posted."; exit 0; fi
+          title=${NAME:-Vedra Opus $TAG}
+          if [ "$PRERELEASE" = true ]; then kind="A new test version"; else kind="A new version"; fi
+          # Built with jq, so nothing in the release's name can break the message; no one is pinged.
+          jq -n --arg title "$title" --arg url "$URL" --arg tag "$TAG" --arg kind "$kind" --arg at "$PUBLISHED" '{
+            username: "Vedra Opus releases",
+            allowed_mentions: { parse: [] },
+            content: ("**" + $kind + " of Vedra Opus is out:** " + $url),
+            embeds: [{
+              title: $title,
+              url: $url,
+              description: "Downloads for Windows, macOS and Linux, and what is new, are on the release page.",
+              color: 4152277,
+              footer: { text: $tag },
+              timestamp: $at
+            }]
+          }' > message.json
+          curl -sS --fail-with-body -H "Content-Type: application/json" --data @message.json "$WEBHOOK" > /dev/null
+          echo "Posted $TAG to Discord."
